@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- Compile with AGP 9.5.1.
+- Compile with AGP 9.5.3.
 
 ## 2.0.0-alpha.2
 
