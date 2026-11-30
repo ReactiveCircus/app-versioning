@@ -19,6 +19,8 @@ ktlint:
     active: false
   MaximumLineLength:
     active: false
+  NoUnusedImports:
+    active: true
   StringTemplateIndent:
     active: false
   TrailingCommaOnCallSite:
@@ -28,4 +30,6 @@ ktlint:
 
 style:
   MaxLineLength:
+    active: false
+  StringShouldBeRawString:
     active: false
