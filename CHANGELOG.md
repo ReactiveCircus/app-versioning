@@ -4,6 +4,7 @@
 
 ### Changed
 - Compile with AGP 9.5.3.
+- Compile with Kotlin 2.5.0.
 
 ## 2.0.0-alpha.2
 
