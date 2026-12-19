@@ -3,7 +3,7 @@ kotlin = "2.5.0"
 agp = "9.5.3"
 detekt = "2.0.0-alpha.8"
 mavenPublish = "0.37.0"
-burst = "2.14.0"
+burst = "2.15.0"
 testkit = "0.21"
 toolchainsResolver = "1.0.0"
 
