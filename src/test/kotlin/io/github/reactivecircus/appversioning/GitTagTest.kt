@@ -6,6 +6,13 @@ import kotlin.test.assertFailsWith
 
 class GitTagTest {
     @Test
+    fun `full SHA-256 object names are supported but longer suffixes are rejected`() {
+        val hash = "0123456789abcdef".repeat(4)
+        assertEquals(GitTag("1.0.0", 3, hash), "1.0.0-3-g$hash".toGitTag())
+        assertFailsWith<IllegalArgumentException> { "1.0.0-3-g${hash}0".toGitTag() }
+    }
+
+    @Test
     fun `valid tag description can be converted to a GitTag`() {
         assertEquals(GitTag("0.1.0", 3, "9c28"), "0.1.0-3-g9c28".toGitTag())
         assertEquals(GitTag("1.0.0", 3, "36e745"), "1.0.0-3-g36e745".toGitTag())

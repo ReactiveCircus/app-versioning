@@ -41,7 +41,7 @@ class GitTag internal constructor(
  * Parses the output of `git describe --tags --long` into a [GitTag].
  */
 internal fun String.toGitTag(): GitTag {
-    val result = requireNotNull("(.*)-(\\d+)-g([0-9a-f]{4,40})\$".toRegex().matchEntire(this)) {
+    val result = requireNotNull("(.*)-(\\d+)-g([0-9a-f]{4,64})\$".toRegex().matchEntire(this)) {
         "$this is not a valid git tag."
     }
     val (name, commitsSinceLatestTag, commitHash) = result.destructured
