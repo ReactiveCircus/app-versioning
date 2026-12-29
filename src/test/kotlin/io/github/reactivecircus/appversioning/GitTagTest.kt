@@ -7,6 +7,8 @@ import kotlin.test.assertFailsWith
 class GitTagTest {
     @Test
     fun `valid tag description can be converted to a GitTag`() {
+        assertEquals(GitTag("0.1.0", 3, "9c28"), "0.1.0-3-g9c28".toGitTag())
+        assertEquals(GitTag("1.0.0", 3, "36e745"), "1.0.0-3-g36e745".toGitTag())
         assertEquals(GitTag("0.1.0", 3, "9c28ad3"), "0.1.0-3-g9c28ad3".toGitTag())
         assertEquals(GitTag("0.1.0", 0, "9c28ad3"), "0.1.0-0-g9c28ad3".toGitTag())
         assertEquals(GitTag("1.0", 20, "36e7453"), "1.0-20-g36e7453".toGitTag())
@@ -22,7 +24,8 @@ class GitTagTest {
             "1.0.0-a-g36e7453",
             "1.0.0-a3-g36e7453",
             "1.0.0-3-36e7453",
-            "1.0.0-3-g36e745",
+            "1.0.0-3-g36e",
+            "1.0.0-3-g36e,453",
             "1.0.0-a-g36e745g"
         ).forEach { tagDescription ->
             assertFailsWith<IllegalArgumentException> { tagDescription.toGitTag() }
