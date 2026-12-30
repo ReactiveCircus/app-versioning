@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+Nothing yet.
+
+## 2.0.0
+
+This is the stable release of **App Versioning 2.0**, featuring redesigned `AppVersioningExtension` (`VersionCodeSpec` and `VersionNameSpec`), `GitTag`, and `SemVer` APIs, support for Git worktrees, submodules, and the reftable format, and a minimum Android Gradle Plugin version of **9.0.0**.
+
+Please see the [2.0 Migration Guide](docs/migration-guide.md) for full details on breaking changes and how to upgrade from 1.x, and the `2.0.0-alpha.1` and `2.0.0-alpha.2` entries below for the full list of changes since `1.6.0`.
+
+Changes since `2.0.0-alpha.2`:
+
+### Fixed
+- Support short Git hash abbreviations (down to 4 characters, e.g. `core.abbrev=4`) and SHA-256 hashes (up to 64 characters) when parsing `git describe` output - [#53](https://github.com/ReactiveCircus/app-versioning/pull/53).
+
 ### Changed
 - Compile with AGP 9.5.3.
 - Compile with Kotlin 2.5.0.
